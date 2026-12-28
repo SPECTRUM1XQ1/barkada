@@ -21,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ReminderCard(title: String, details: String){
+fun ReminderCard(title: String, details: String, status : String){
     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(40.dp).background(Color.LightGray))
         Spacer(Modifier.width(12.dp))
@@ -29,6 +29,6 @@ fun ReminderCard(title: String, details: String){
             Text(title, fontWeight = FontWeight.Bold)
             Text(details)
         }
-        Text("Upcoming")
+        Text(status)
     }
 }
