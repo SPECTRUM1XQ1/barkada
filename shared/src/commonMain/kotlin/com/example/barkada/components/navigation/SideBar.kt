@@ -14,16 +14,16 @@ import com.example.barkada.components.icons.sidebar.AppIcon
 import com.example.barkada.components.icons.sidebar.StaffLabel
 
 @Composable
-fun SideBAr(){
+fun SideBAr(onNavigate: (String) -> Unit){
     Column(Modifier.width(220.dp).fillMaxHeight()) {
         AppIcon.AppLogo()
-        CustomizeTextButton(AppIcon.homeIcon, "Home",        "Home",        onClick = {println("Home Clicked Clicked")})
-        CustomizeTextButton(AppIcon.homeIcon, "My Pets",     "My Pets",     onClick = {println("My Pets Clicked")})
-        CustomizeTextButton(AppIcon.homeIcon, "Pet Care",    "Pet Care",    onClick = {println("Pet Care Clicked")})
-        CustomizeTextButton(AppIcon.homeIcon, "Community",   "Community",   onClick = {println("Community Clicked")})
-        CustomizeTextButton(AppIcon.homeIcon, "Lost & Found","Lost & Lost", onClick = {println("Lost & Lost Clicked")})
-        CustomizeTextButton(AppIcon.homeIcon, "Adoption"    ,"Adoption",    onClick = {println("Adoption Clicked")})
-        CustomizeTextButton(AppIcon.homeIcon, "Profile"     ,"Profile",     onClick = {println("Profile Clicked")})
+        CustomizeTextButton(AppIcon.homeIcon, "Home",        "Home",        onClick = {onNavigate("Home")})
+        CustomizeTextButton(AppIcon.homeIcon, "My Pets",     "My Pets",     onClick = {onNavigate("My Pets")})
+        CustomizeTextButton(AppIcon.homeIcon, "Pet Care",    "Pet Care",    onClick = {onNavigate("Pet Care")})
+        CustomizeTextButton(AppIcon.homeIcon, "Community",   "Community",   onClick = {onNavigate("Community")})
+        CustomizeTextButton(AppIcon.homeIcon, "Lost & Found","Lost & Lost", onClick = {onNavigate("Lost & Lost")})
+        CustomizeTextButton(AppIcon.homeIcon, "Adoption"    ,"Adoption",    onClick = {onNavigate("Adoption")})
+        CustomizeTextButton(AppIcon.homeIcon, "Profile"     ,"Profile",     onClick = {onNavigate("Profile")})
 
         Spacer(Modifier.weight(1f))
         StaffLabel()
