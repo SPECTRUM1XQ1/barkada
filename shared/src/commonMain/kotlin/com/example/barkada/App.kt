@@ -24,7 +24,7 @@ fun App() {
                 "Community" -> CommunityScreen()
                 "Lost & Lost" -> LostFoundScreen()
                 "Adoption" -> AdoptionScreen()
-                "Profile" -> ProfileScreen()
+                "Profile" -> ProfileScreen( onNavigate = {})
             }
         }
     }
