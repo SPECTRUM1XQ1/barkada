@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -65,5 +66,22 @@ fun CustomizeTextButton(icon : DrawableResource, description : String ,label: St
         )
         Spacer(Modifier.width((12.dp)))
         Text(label, modifier = Modifier.weight(1f), Color.Black)
+    }
+}
+@Composable
+fun TabButton(label: String, selected: Boolean, onClick: () -> Unit) {
+    if (selected) {
+        Button(onClick = onClick) { Text(label) }
+    } else {
+        OutlinedButton(onClick = onClick) { Text(label) }   // the bordered one
+    }
+}
+
+@Composable
+fun ProfileButton(label: String, modifier: Modifier = Modifier,
+                  color: Color = Color(0xFF4C6630), onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, modifier = modifier, shape = RoundedCornerShape(12.dp),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = color)) {
+        Text(label)
     }
 }
