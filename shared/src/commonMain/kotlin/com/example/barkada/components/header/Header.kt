@@ -1,18 +1,23 @@
 package com.example.barkada.components.header
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.barkada.components.buttons.CustomizeButton
 import com.example.barkada.components.buttons.CustomizeTextButton
 import com.example.barkada.components.icons.IconBox
 import com.example.barkada.components.icons.topbar.AppIcon
@@ -44,13 +49,24 @@ fun Header(title: String){
 }
 
 @Composable
-fun PageHeader(label: String, title: String, subtitle: String, description: String, buttonText: String, onClick: () -> Unit) {
-    Row {
-        Column {
-            Text(label)
-            Text(title, fontSize = 24.sp ,fontWeight = FontWeight.Bold)
+fun PageHeader(
+    label: String, title: String, subtitle: String, buttonText:
+    String? = null,secondButton: String? = null,onClick: () -> Unit = {}, secondOnClick: ()-> Unit = {}) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).background(Color.Yellow)) {
+            Text(label, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(title, fontSize = 28.sp ,fontWeight = FontWeight.Bold)
             Text(subtitle)
         }
-        CustomizeTextButton(AppIcon.notificationIcon, description, buttonText, onClick)
+        if (buttonText != null) {
+            Button(onClick = onClick) {
+                Text(buttonText)
+            }
+        }
+        if (secondButton != null){
+            OutlinedButton(onClick = secondOnClick){
+                Text(secondButton)
+            }
+        }
     }
 }
