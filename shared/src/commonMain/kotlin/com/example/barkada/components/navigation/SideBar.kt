@@ -10,9 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.barkada.components.buttons.CustomizeTextButton
-import com.example.barkada.components.icons.sidebar.AppIcon
-import com.example.barkada.components.icons.sidebar.StaffLabel
-
+import com.example.barkada.components.icons.*
 @Composable
 fun SideBAr(onNavigate: (String) -> Unit){
     Column(Modifier.width(220.dp).fillMaxHeight()) {

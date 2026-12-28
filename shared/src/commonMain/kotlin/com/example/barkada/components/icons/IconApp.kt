@@ -1,4 +1,4 @@
-package com.example.barkada.components.icons.sidebar
+package com.example.barkada.components.icons
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Row
@@ -15,11 +15,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import barkada.shared.generated.resources.Res
+import barkada.shared.generated.resources.ic_bell
 import barkada.shared.generated.resources.ic_home
 import org.jetbrains.compose.resources.painterResource
 
 object AppIcon{
     val homeIcon = Res.drawable.ic_home
+    val notification = Res.drawable.ic_bell
     @Composable
     fun AppLogo() {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {

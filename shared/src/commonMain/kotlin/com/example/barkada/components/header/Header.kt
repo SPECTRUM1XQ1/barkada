@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.sp
 import com.example.barkada.components.buttons.CustomizeButton
 import com.example.barkada.components.buttons.CustomizeTextButton
 import com.example.barkada.components.icons.IconBox
-import com.example.barkada.components.icons.topbar.AppIcon
+import com.example.barkada.components.icons.AppIcon
 import jdk.jfr.Description
 import org.jetbrains.compose.resources.DrawableResource
 
