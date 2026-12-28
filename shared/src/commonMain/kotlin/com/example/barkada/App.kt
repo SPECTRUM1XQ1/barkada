@@ -6,16 +6,26 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.barkada.components.navigation.SideBAr
 import com.example.barkada.components.navigation.TopBar
-import com.example.barkada.screens.HomeScreen
+import com.example.barkada.screens.*
 
 @Composable
 @Preview
 fun App() {
+    var screen by remember { mutableStateOf(    "Home") }
+
     Row {
-        SideBAr()
+        SideBAr(onNavigate = { screen = it })
         Column {
             TopBar()
-            HomeScreen()
+            when (screen) {
+                "Home" -> HomeScreen()
+                "My Pets" -> MyPetsScreen()
+                "Pet Care" -> PetCareScreen()
+                "Community" -> CommunityScreen()
+                "Lost & Lost" -> LostFoundScreen()
+                "Adoption" -> AdoptionScreen()
+                "Profile" -> ProfileScreen()
+            }
         }
     }
 }
