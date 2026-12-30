@@ -1,6 +1,7 @@
 package com.example.barkada.components.navigation
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
@@ -33,8 +35,9 @@ import org.jetbrains.compose.resources.painterResource
 @Composable
 fun MobileTopBar(onNavigate: (String) -> Unit) {
     Row(
-        Modifier.fillMaxWidth()
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
             .statusBarsPadding()
+            .border(1.dp, MaterialTheme.colorScheme.outline)
             .padding(horizontal = 16.dp, vertical = 19.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -43,7 +46,6 @@ fun MobileTopBar(onNavigate: (String) -> Unit) {
             Text("BARKada", fontSize = 26.sp, color = Color.Black)
         }
         Spacer(Modifier.weight(1f))        // pushes the rest to the right
-        CustomizeIconButton(AppIcon.notification, "Notifications") { onNavigate("Notifications") }
         CustomizeIconButton(AppIcon.notification, "Profile") { onNavigate("Profile") }
         Spacer(Modifier.width(12.dp))
         Box(
