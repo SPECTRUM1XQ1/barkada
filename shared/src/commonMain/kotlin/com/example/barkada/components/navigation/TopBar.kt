@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.barkada.components.icons.topbar.AppIcon
+import com.example.barkada.components.icons.AppIcon
 import com.example.barkada.components.buttons.*
 
 @Composable
@@ -22,7 +22,7 @@ fun TopBar(){
             Text("Here What's Happening Today")
         }
         CustomizeOutlineButton("Demo Preview", onClick = { println("Demo Preview CLiked") })
-        CustomizeIconButton(AppIcon.notificationIcon,"Notification" ,onClick = {println("Notification Clicked")})
-        CustomizeIconButton(AppIcon.notificationIcon, "User Account", onClick = {println("Account Clicked") })
+        CustomizeIconButton(AppIcon.notification,"Notification" ,onClick = {println("Notification Clicked")})
+        CustomizeIconButton(AppIcon.notification, "User Account", onClick = {println("Account Clicked") })
     }
 }

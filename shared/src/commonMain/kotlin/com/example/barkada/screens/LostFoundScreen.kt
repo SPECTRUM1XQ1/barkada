@@ -1,7 +1,9 @@
 package com.example.barkada.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,20 +27,21 @@ import com.example.barkada.components.header.PageHeader
 @Composable
 fun LostFoundScreen() {
     var tab by remember { mutableStateOf("Missing") }
-
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         PageHeader("COMMUNITY ASSISTANCE", "Lost & Found Pets",
             "Help pets find their way back to their families.",
             buttonText = "Report Missing Pet", secondButton = "Report Found Pet", onClick = {println("Report Missing Pet Clicked")},
             secondOnClick = {println("Report Found Pet Clicked")})
-
-        Spacer(Modifier.height(16.dp))
-
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TabButton("Missing Pets", tab == "Missing") { tab = "Missing" }
             TabButton("Found Pets", tab == "Found") { tab = "Found" }
         }
         FilterCard()
-        LostPetCard("Missing", "Sunny", "Golden Retriever - Dog - Dec-25", "Quezon City")
+        BoxWithConstraints {
+            val column = if(maxWidth < 600.dp) 1 else 2
+            FlowRow(maxItemsInEachRow = column, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                LostPetCard("Missing", "Sunny", "Golden Retriever - Dog - Dec-25", "Quezon City")
+            }
+        }
     }
 }

@@ -21,33 +21,35 @@ import androidx.compose.ui.unit.sp
 
 
 @Composable
-fun FilterCard(showAge: Boolean = false) {
+fun FilterCard(showAge: Boolean = false){
     val search = rememberTextFieldState()
     val location = rememberTextFieldState()
-
     Card(Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text("Search", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                SmallTextField(search, "Name, breed or area", Modifier.fillMaxWidth())
-            }
-            Column(Modifier.weight(1f)) {
-                Text("Species", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                OutlinedButton(onClick = {}, shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.fillMaxWidth().height(40.dp)) {
-                    Text("All species ▾")
-                }
-            }
-            Column(Modifier.weight(1f)) {
-                Text("Location", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                SmallTextField(location, "Any location", Modifier.fillMaxWidth())
-            }
-            if (showAge){
+        BoxWithConstraints {
+            val column = if (maxWidth < 600.dp) 1 else 2
+            FlowRow( modifier = Modifier.padding(16.dp), maxItemsInEachRow = column, verticalArrangement = Arrangement.spacedBy(12.dp)){
                 Column(Modifier.weight(1f)) {
-                    Text("Age", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("Search", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    SmallTextField(search, "Name, breed or area", Modifier.fillMaxWidth())
+                }
+                Column(Modifier.weight(1f)) {
+                    Text("Species", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     OutlinedButton(onClick = {}, shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.fillMaxWidth().height(40.dp)){
-                        Text("Any Age")
+                        modifier = Modifier.fillMaxWidth().height(40.dp)) {
+                        Text("All species ▾")
+                    }
+                }
+                Column(Modifier.weight(1f)) {
+                    Text("Location", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    SmallTextField(location, "Any location", Modifier.fillMaxWidth())
+                }
+                if (showAge){
+                    Column(Modifier.weight(1f)) {
+                        Text("Age", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        OutlinedButton(onClick = {}, shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth().height(40.dp)){
+                            Text("Any Age")
+                        }
                     }
                 }
             }
