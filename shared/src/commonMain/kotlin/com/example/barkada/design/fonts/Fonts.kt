@@ -40,16 +40,16 @@ fun barkTypography(): Typography {
 
     return base.copy(
         // Manrope, 800
-        headlineLarge = base.headlineLarge.copy(fontFamily = heading, fontWeight = FontWeight.ExtraBold, fontSize = 34.sp),   // Hero headline
+        headlineLarge = base.headlineLarge.copy(fontFamily = heading, fontWeight = FontWeight.ExtraBold, fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-1).sp),   // Hero headline
         headlineSmall = base.headlineSmall.copy(fontFamily = heading, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp),   // App title
-        headlineMedium = base.headlineMedium.copy(fontFamily = heading, fontWeight = FontWeight.ExtraBold, fontSize = 30.sp),    //Screen Headline
-        titleLarge = base.titleLarge.copy(fontFamily = heading, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp),         // Page and icon header
+        headlineMedium = base.headlineMedium.copy(fontFamily = heading, fontWeight = FontWeight.ExtraBold, fontSize = 30.sp, lineHeight = 36.sp, letterSpacing = (-1).sp),    //Screen Headline
+        titleLarge = base.titleLarge.copy(fontFamily = heading, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp, letterSpacing = (-0.5).sp),         // Page and icon header
         titleMedium = base.titleMedium.copy(fontFamily = heading, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp),       // Pet names
 
         // DM Sans
         bodyLarge = base.bodyLarge.copy(fontFamily = body, fontSize = 14.sp, letterSpacing = 0.sp),     // plain Text
-        bodyMedium = base.bodyMedium.copy(fontFamily = body, fontSize = 14.sp),   // posts
-        labelLarge = base.labelLarge.copy(fontFamily = body, fontSize = 14.sp),   // buttons
+        bodyMedium = base.bodyMedium.copy(fontFamily = body, fontSize = 14.sp, letterSpacing = 0.sp),   // posts
+        labelLarge = base.labelLarge.copy(fontFamily = body, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp),   // buttons
         bodySmall = base.bodySmall.copy(fontFamily = body, fontSize = 12.sp),     // breed, animal type
         labelSmall = base.labelSmall.copy(fontFamily = body, fontSize = 12.sp, fontWeight = FontWeight.Bold)    // badge
     )

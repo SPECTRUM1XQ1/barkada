@@ -1,5 +1,8 @@
 package com.example.barkada.screens
 
+import barkada.shared.generated.resources.*
+import com.example.barkada.components.icons.*
+import com.example.barkada.components.buttons.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -40,7 +43,7 @@ fun LostFoundScreen() {
         BoxWithConstraints {
             val column = if(maxWidth < 600.dp) 1 else 2
             FlowRow(maxItemsInEachRow = column, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                LostPetCard("Missing", "Sunny", "Golden Retriever - Dog - Dec-25", "Quezon City")
+                LostPetCard("Missing", "Sunny", "Golden Retriever · Dog · Dec 29", "Quezon City")
             }
         }
     }

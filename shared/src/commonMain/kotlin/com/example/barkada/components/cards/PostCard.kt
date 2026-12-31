@@ -1,52 +1,51 @@
 package com.example.barkada.components.cards
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Card
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
+import androidx.compose.foundation.text.input.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.layout.*
+import org.jetbrains.compose.resources.*
+import barkada.shared.generated.resources.*
+import com.example.barkada.components.buttons.*
+import com.example.barkada.components.cards.*
+import com.example.barkada.components.header.*
+import com.example.barkada.components.icons.*
+import com.example.barkada.components.navigation.*
+import com.example.barkada.design.fonts.*
+import com.example.barkada.screens.*
 
 @Composable
 fun PostCard(initials: String, name: String, date: String, caption: String, likes: Int, comments: Int) {
+    val color = MaterialTheme.colorScheme
     BarkCard(Modifier.fillMaxWidth()) {
-        Column {
-            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(initials)
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(name, fontWeight = FontWeight.Bold)
-                    Text(date)
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Avatar(initials)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(name, fontWeight = FontWeight.Bold)
+                Text(date, color = color.onSurfaceVariant)
+            }
+            Badge("Sample", Color(0xFFEFF0EA), color.onSurfaceVariant)
+        }
+        Text(caption, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+        Image(painterResource(Res.drawable.post_dog), "Post photo", Modifier.fillMaxWidth().aspectRatio(1.4f), contentScale = ContentScale.Crop)
+        Row(Modifier.padding(horizontal = 4.dp)) {
+            listOf(Res.drawable.ic_heart to "$likes", Res.drawable.ic_message_circle to "$comments Comments").forEach { (icon, label) ->
+                TextButton(onClick = {}, colors = ButtonDefaults.textButtonColors(contentColor = color.tertiary)) {
+                    Icon(painterResource(icon), null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(label)
                 }
-                Text("Sample")
-            }
-
-            Text(caption, Modifier.padding(horizontal = 12.dp))
-            Spacer(Modifier.height(12.dp))
-
-            // photo placeholder
-            Box(
-                Modifier.fillMaxWidth().height(220.dp).background(Color.LightGray),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("Photo")
-            }
-
-            Row (Modifier.padding(horizontal = 4.dp)) {
-                TextButton(onClick = {}) { Text("♡ $likes") }
-                TextButton(onClick = {}) { Text("$comments Comments") }
             }
         }
     }

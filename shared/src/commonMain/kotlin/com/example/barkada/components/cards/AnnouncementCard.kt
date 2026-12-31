@@ -1,36 +1,36 @@
 package com.example.barkada.components.cards
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
+import androidx.compose.foundation.text.input.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.layout.*
+import org.jetbrains.compose.resources.*
+import barkada.shared.generated.resources.*
+import com.example.barkada.components.buttons.*
+import com.example.barkada.components.cards.*
+import com.example.barkada.components.header.*
+import com.example.barkada.components.icons.*
+import com.example.barkada.components.navigation.*
+import com.example.barkada.design.fonts.*
+import com.example.barkada.screens.*
 
 @Composable
-fun Announcement(tags: String, title: String, message: String){
+fun Announcement(tags: String, title: String, message: String) {
     BarkCard(Modifier.fillMaxWidth(), containerColor = Color(0xFFF2F6E1)) {
-        Column(Modifier.padding((16.dp))) {
-            Text(tags, Modifier.border(1.dp, Color(0xFFF5F8DB),
-                CircleShape).background(Color(0xFFD0DBA2), CircleShape).padding(horizontal = 10.dp, vertical = 2.dp ),
-                color = MaterialTheme.colorScheme.tertiary,
-                style = MaterialTheme.typography.labelSmall)
-            Spacer(Modifier.height(8.dp))
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Badge(tags)
             Text(title, style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text(message, style = MaterialTheme.typography.bodyMedium)
+            Text(message, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

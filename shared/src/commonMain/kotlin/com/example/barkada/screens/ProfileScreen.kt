@@ -1,64 +1,50 @@
 package com.example.barkada.screens
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.barkada.components.header.PageHeader
-import com.example.barkada.components.buttons.ProfileButton
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
+import androidx.compose.foundation.text.input.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.layout.*
+import org.jetbrains.compose.resources.*
+import barkada.shared.generated.resources.*
+import com.example.barkada.components.buttons.*
+import com.example.barkada.components.cards.*
+import com.example.barkada.components.header.*
+import com.example.barkada.components.icons.*
+import com.example.barkada.components.navigation.*
+import com.example.barkada.design.fonts.*
+import com.example.barkada.screens.*
 
 @Composable
 fun ProfileScreen(onNavigate: (String) -> Unit) {
-    ScreenColumn() {
+    ScreenColumn {
         PageHeader("ACCOUNT", "My Profile", "Manage your BARKada account and membership.")
-
-        Card(Modifier.fillMaxWidth()) {
-            Column(
-                Modifier.fillMaxWidth().padding(20.dp),        // so centering works
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Box(Modifier.size(64.dp).background(Color.LightGray, shape = RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-                    Text("PL") }
-                Text("Pet Lover", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text("petlover@example.com")
-                Text("Basic member", fontSize = 12.sp)
-                OutlinedButton(onClick = {}) { Text("Edit Profile") }
+        BarkCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Avatar("P")
+                Text("Pet Lover", style = MaterialTheme.typography.titleLarge)
+                Text("petlover@example.com", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Badge("Basic member")
+                CustomizeOutlineButton("Edit Profile", {})
             }
         }
-
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(14.dp)) {
-                ProfileButton("My Pets ›",       Modifier.fillMaxWidth()) { onNavigate("My Pets") }
-                ProfileButton("My Pets ›",       Modifier.fillMaxWidth()) { onNavigate("My Pets")}
-                ProfileButton("My Posts ›",      Modifier.fillMaxWidth()) {onNavigate("My Pets")}
-                ProfileButton("Settings",        Modifier.fillMaxWidth()) {onNavigate("Setting")}
-                ProfileButton("BARKada Premium", Modifier.fillMaxWidth()) {onNavigate("BARKada Premium")
+        BarkCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("My Pets", "My Posts", "Settings", "BARKada Premium").forEach { item ->
+                    CustomizeOutlineButton("$item  ›", { if (item == "My Pets") onNavigate(item) }, Modifier.fillMaxWidth())
+                }
             }
         }
-        ProfileButton("Logout", color = Color.Red) {onNavigate("Logout")}
-        }
+        ProfileButton("Logout", color = MaterialTheme.colorScheme.error) {}
     }
 }

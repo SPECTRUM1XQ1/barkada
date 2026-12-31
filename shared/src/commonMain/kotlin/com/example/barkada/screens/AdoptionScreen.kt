@@ -1,5 +1,8 @@
 package com.example.barkada.screens
 
+import barkada.shared.generated.resources.*
+import com.example.barkada.components.icons.*
+import com.example.barkada.components.buttons.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,13 +23,9 @@ fun AdoptionScreen() {
     ScreenColumn(){
         PageHeader("ADOPTION", "Find Your New Best Friend!",
             "Meet dogs and cats looking for a place to call home.",
-            buttonText = "+ List a Pet")
+            buttonText = "+  List a Pet")
         FilterCard(showAge = true)
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            LostPetCard("Available", "Ginger", "Domestic Shorthair - 1 year - Female",
-                "Pasig", Color(0xFF4C6630))
-            LostPetCard("Available", "Biscuit", "Golden Retriever - 3 years - Male ",
-                "Quezon City", Color(0xFF4C6630))
-        }
+        LostPetCard("Available", "Ginger", "Domestic Shorthair · 1 year · Female", "Pasig", Color(0xFF3D5420), Res.drawable.luna)
+        LostPetCard("Available", "Biscuit", "Golden Retriever · 3 years · Male", "Quezon City", Color(0xFF3D5420))
     }
 }

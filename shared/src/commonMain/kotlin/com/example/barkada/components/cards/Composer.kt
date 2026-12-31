@@ -1,48 +1,62 @@
 package com.example.barkada.components.cards
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
+import androidx.compose.foundation.text.input.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.layout.*
+import org.jetbrains.compose.resources.*
+import barkada.shared.generated.resources.*
+import com.example.barkada.components.buttons.*
+import com.example.barkada.components.cards.*
+import com.example.barkada.components.header.*
+import com.example.barkada.components.icons.*
+import com.example.barkada.components.navigation.*
+import com.example.barkada.design.fonts.*
+import com.example.barkada.screens.*
 
 @Composable
 fun PostComposer() {
     var text by remember { mutableStateOf("") }
-
+    val color = MaterialTheme.colorScheme
     BarkCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(12.dp)) {
+        Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("P")
+                Avatar("P")
                 Spacer(Modifier.width(12.dp))
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = { text = it },
-                    placeholder = { Text("Share something with the pack...") },
-                    modifier = Modifier.weight(1f)
-                )
+                TextField(text, { text = it }, Modifier.weight(1f),
+                    placeholder = { Text("Share something with the pack...", maxLines = 1) },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = color.background, unfocusedContainerColor = color.background,
+                        focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
             }
             HorizontalDivider(Modifier.padding(vertical = 12.dp))
-            Row(Modifier.fillMaxWidth()) {
-                TextButton(onClick = {}) { Text("Photo") }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = {}, colors = ButtonDefaults.textButtonColors(contentColor = color.tertiary)) {
+                    Icon(painterResource(Res.drawable.ic_image), null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("Photo")
+                }
                 Spacer(Modifier.weight(1f))
-                Button(onClick = {}) { Text("Create Post") }
+                CustomizeButton("Create Post", onClick = {}, icon = AppIcon.plus)
             }
         }
+    }
+}
+
+@Composable
+fun Avatar(initials: String) {
+    Box(Modifier.size(44.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape), contentAlignment = Alignment.Center) {
+        Text(initials, color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold)
     }
 }

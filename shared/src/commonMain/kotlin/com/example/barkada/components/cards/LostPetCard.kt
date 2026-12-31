@@ -1,37 +1,45 @@
 package com.example.barkada.components.cards
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Card
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
+import androidx.compose.foundation.text.input.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.layout.*
+import org.jetbrains.compose.resources.*
+import barkada.shared.generated.resources.*
+import com.example.barkada.components.buttons.*
+import com.example.barkada.components.cards.*
+import com.example.barkada.components.header.*
+import com.example.barkada.components.icons.*
+import com.example.barkada.components.navigation.*
+import com.example.barkada.design.fonts.*
+import com.example.barkada.screens.*
 
 @Composable
-fun LostPetCard(status: String, name: String, details: String, place: String, statusColor: Color = Color.Red) {
-    BarkCard(Modifier.fillMaxSize().clickable(onClick = {})) {
-        Box(Modifier.fillMaxWidth().height(160.dp).background(Color.LightGray))
-        Column(Modifier.padding(16.dp)) {
-            Text(status, color = Color.Red, fontSize = 12.sp)
-            Text(name, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            Text(details, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(place)
-            OutlinedButton(onClick = {println("View Details CLiked")}, modifier = Modifier.fillMaxWidth()) {
-                Text("View Details →")
+fun LostPetCard(status: String, name: String, details: String, place: String,
+                statusColor: Color = Color(0xFF9B3228), photo: DrawableResource = Res.drawable.milo) {
+    val gray = MaterialTheme.colorScheme.onSurfaceVariant
+    BarkCard(Modifier.fillMaxWidth()) {
+        Image(painterResource(photo), name, Modifier.fillMaxWidth().height(200.dp), contentScale = ContentScale.Crop)
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Badge(status, if (status == "Missing") Color(0xFFFAE7E1) else Color(0xFFEAF0D6), statusColor)
+            Text(name, style = MaterialTheme.typography.titleLarge)
+            Text(details, color = gray)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(AppIcon.pin), null, Modifier.size(16.dp), tint = gray)
+                Spacer(Modifier.width(8.dp))
+                Text(place, color = gray)
             }
+            CustomizeOutlineButton("View Details  →", {}, Modifier.fillMaxWidth())
         }
     }
 }

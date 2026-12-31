@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun Modifier.barkShadow() = dropShadow(
-    shape = RoundedCornerShape(12.dp),
+    shape = RoundedCornerShape(20.dp),
     shadow = Shadow(
         radius = 8.dp,
         color = Color(0xFF26330C).copy(alpha = .024f),
@@ -28,7 +28,7 @@ fun Modifier.barkShadow() = dropShadow(
 fun BarkCard(modifier: Modifier = Modifier, containerColor: Color = MaterialTheme.colorScheme.surface ,content: @Composable ColumnScope.()-> Unit){
     Card(
         modifier = modifier.barkShadow(),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = containerColor),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         content = content

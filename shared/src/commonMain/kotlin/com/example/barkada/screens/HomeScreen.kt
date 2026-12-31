@@ -1,5 +1,12 @@
 package com.example.barkada.screens
 
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
+import barkada.shared.generated.resources.*
+import com.example.barkada.components.icons.*
+import com.example.barkada.components.buttons.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -36,6 +43,8 @@ import com.example.barkada.components.icons.AppIcon
 @Composable
 fun HomeScreen() {
     ScreenColumn() {
+        Text("Hello, Pet Lover!", style = MaterialTheme.typography.headlineSmall)
+        Text("You’re browsing a sample dashboard.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         HeroBanner()
         Spacer(Modifier.height(16.dp))
         BoxWithConstraints {
@@ -57,23 +66,23 @@ fun HomeScreen() {
 @Composable
 fun LeftSection(modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        CustomizeSectionHeader(AppIcon.notification, "My Pets", "+ Add Pet", onClick = { println("Add Pet Clicked") })
+        CustomizeSectionHeader(AppIcon.paw, "My Pets", "+  Add Pet", onClick = { println("Add Pet Clicked") })
         FlowRow(                          // only the two cards go inside
             maxItemsInEachRow = 1,  // 1 = stacked, like your phone design
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             PetCard("Milo", "Golden Retriever", "Dog", Modifier.weight(1f))
-            PetCard("Luna", "Orange Tabby Cat", "Cat", Modifier.weight(1f))
+            PetCard("Luna", "Domestic Shorthair", "Cat", Modifier.weight(1f), Res.drawable.luna)
         }
         Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Spacer(Modifier.height(24.dp))
-            CustomizeSectionHeader(AppIcon.notification,"Community Feed", "View Feed", onClick = { println("View Feed Clicked") })
+            CustomizeSectionHeader(Res.drawable.ic_users,"Community Feed", "View Feed  →", onClick = { println("View Feed Clicked") })
             Spacer(Modifier.height(12.dp))
 
             PostComposer()
 
             Spacer(Modifier.height(12.dp))
-            PostCard("MS", "Mike Santos", "Today", "A little sunshine and a lot of tails wags at the park today Milo definitely made more friends that I dis!", 24, 0)
+            PostCard("MS", "Mia Santos", "Today", "A little sunshine and a lot of tail wags at the park today. Milo definitely made more friends than I did!", 24, 0)
         }
     }
 }
@@ -82,27 +91,27 @@ fun LeftSection(modifier: Modifier) {
 fun RightSection(modifier: Modifier) {
     Column(modifier) {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            CustomizeSectionHeader(AppIcon.notification,"Upcoming Reminders", "View All", onClick = { println("View All Clicked") })
+            CustomizeSectionHeader(Res.drawable.ic_calendar,"Upcoming Reminders", "View All  →", onClick = { println("View All Clicked") })
             BarkCard(Modifier.fillMaxWidth()) {
                 ReminderCard("Anti-rabies vaccine", "Milo · Dec 28", "Upcoming")
                 HorizontalDivider()
-                ReminderCard("Annual Wellness Check", "Lina - Jan 4", "Upcoming")
+                ReminderCard("Annual Wellness Check", "Luna · Jan 4", "Upcoming", Res.drawable.ic_calendar, Color(0xFFFDF0D9))
             }
             Spacer(modifier.height(6.dp))
-            IconHeader(AppIcon.notification,"Quick Access")
+            IconHeader(Res.drawable.ic_zap,"Quick Access")
             Spacer(modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                QuickAccessCard("Pet Care", "Health & vaccines",       Modifier.weight(1f).fillMaxHeight(), onCLick = {println("Pet Care Click")})
-                QuickAccessCard("Lost & Found", "Help a pet get home", Modifier.weight(1f).fillMaxHeight(), onCLick = {println("Lost and Find Clicked")})
+            Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                QuickAccessCard("Pet Care", "Health & vaccines", Modifier.weight(1f).fillMaxHeight(), Res.drawable.ic_heart_pulse, onCLick = {println("Pet Care Click")})
+                QuickAccessCard("Lost & Found", "Help a pet get home", Modifier.weight(1f).fillMaxHeight(), AppIcon.pin, Color(0xFFFDF0D9), onCLick = {println("Lost and Find Clicked")})
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                QuickAccessCard("Adoption", "Find New Friend",    Modifier.weight(1f).fillMaxHeight(),  onCLick = {println("Adoption Click")})
-                QuickAccessCard("My Pets",  "Manage Pet Profile", Modifier.weight(1f).fillMaxHeight(),  onCLick = {println("My ClickedClicked")})
+            Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                QuickAccessCard("Adoption", "Find a new friend", Modifier.weight(1f).fillMaxHeight(), AppIcon.heart, Color(0xFFF9E9E3),  onCLick = {println("Adoption Click")})
+                QuickAccessCard("My Pets",  "Manage pet profiles", Modifier.weight(1f).fillMaxHeight(),  onCLick = {println("My ClickedClicked")})
             }
             Spacer(modifier.height(6.dp))
-            IconHeader(AppIcon.notification,"Announcement")
+            IconHeader(Res.drawable.ic_megaphone,"Announcements")
             Spacer(modifier.height(6.dp))
-            Announcement("COMMUNITY NOTICE", "Help Keep BARKada" ,"Share kind updates and only post contact details you're comfortable sharing.\"")
+            Announcement("COMMUNITY NOTE", "Help keep BARKada welcoming" ,"Share kind updates and only post contact details you're comfortable sharing.")
         }
     }
 }

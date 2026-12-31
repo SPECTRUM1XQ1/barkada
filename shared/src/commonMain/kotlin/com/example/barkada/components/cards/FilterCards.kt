@@ -1,5 +1,6 @@
 package com.example.barkada.components.cards
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,25 +30,25 @@ fun FilterCard(showAge: Boolean = false){
             val column = if (maxWidth < 600.dp) 1 else 2
             FlowRow( modifier = Modifier.padding(16.dp), maxItemsInEachRow = column, verticalArrangement = Arrangement.spacedBy(12.dp)){
                 Column(Modifier.weight(1f)) {
-                    Text("Search", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("Search", fontWeight = FontWeight.Bold)
                     SmallTextField(search, "Name, breed or area", Modifier.fillMaxWidth())
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("Species", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    OutlinedButton(onClick = {}, shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.fillMaxWidth().height(40.dp)) {
+                    Text("Species", fontWeight = FontWeight.Bold)
+                    OutlinedButton(onClick = {}, shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp)) {
                         Text("All species ▾")
                     }
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("Location", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("Location", fontWeight = FontWeight.Bold)
                     SmallTextField(location, "Any location", Modifier.fillMaxWidth())
                 }
                 if (showAge){
                     Column(Modifier.weight(1f)) {
-                        Text("Age", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                        OutlinedButton(onClick = {}, shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.fillMaxWidth().height(40.dp)){
+                        Text("Age", fontWeight = FontWeight.Bold)
+                        OutlinedButton(onClick = {}, shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)){
                             Text("Any Age")
                         }
                     }
@@ -64,13 +65,14 @@ fun SmallTextField(
     BasicTextField(
         state = state,
         lineLimits = TextFieldLineLimits.SingleLine,
-        textStyle = TextStyle(fontSize = 13.sp),
+        textStyle = TextStyle(fontSize = 14.sp),
         modifier = modifier
-            .height(40.dp)
-            .border(1.dp, Color.LightGray, RoundedCornerShape(10.dp)),
+            .height(48.dp)
+            .background(Color(0xFFFAFAF5), RoundedCornerShape(12.dp))
+            .border(1.dp, Color(0xFFE7E9DF), RoundedCornerShape(12.dp)),
         decorator = { innerTextField ->
             Box(Modifier.padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
-                if (state.text.isEmpty()) Text(placeholder, fontSize = 13.sp, color = Color.Gray)
+                if (state.text.isEmpty()) Text(placeholder, fontSize = 14.sp, color = Color(0xFF59604E))
                 innerTextField()
             }
         }

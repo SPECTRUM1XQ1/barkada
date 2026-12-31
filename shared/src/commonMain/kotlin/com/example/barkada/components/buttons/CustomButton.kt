@@ -1,5 +1,7 @@
 package com.example.barkada.components.buttons
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -22,12 +24,19 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-fun CustomizeButton(text : String, onClick: () -> Unit, modifier: Modifier = Modifier){
-    Button(
-        onClick = onClick,
-        modifier
-    ){
-        Text(text);
+fun CustomizeButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
+                    icon: DrawableResource? = null, trailing: DrawableResource? = null) {
+    Button(onClick, modifier.heightIn(min = 48.dp), shape = RoundedCornerShape(12.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp) ) {
+        if (icon != null) {
+            Icon(painterResource(icon), null, Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(text)
+        if (trailing != null) {
+            Spacer(Modifier.width(8.dp))
+            Icon(painterResource(trailing), null, Modifier.size(18.dp))
+        }
     }
 }
 
@@ -45,10 +54,12 @@ fun CustomizeIconButton(icon: DrawableResource, description: String, onClick: ()
 }
 
 @Composable
-fun CustomizeOutlineButton(label : String, onClick: () -> Unit){
-    OutlinedButton(
-        onClick = onClick
-    ){
+fun CustomizeOutlineButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedButton(onClick, modifier.heightIn(min = 48.dp), shape = RoundedCornerShape(12.dp),
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.tertiary),
+        contentPadding = PaddingValues(16.dp)) {
         Text(label)
     }
 }
@@ -70,10 +81,12 @@ fun CustomizeTextButton(icon : DrawableResource, description : String ,label: St
 }
 @Composable
 fun TabButton(label: String, selected: Boolean, onClick: () -> Unit) {
-    if (selected) {
-        Button(onClick = onClick) { Text(label) }
-    } else {
-        OutlinedButton(onClick = onClick) { Text(label) }   // the bordered one
+    OutlinedButton(onClick, Modifier.heightIn(min = 48.dp), shape = RoundedCornerShape(12.dp),
+        border = if (selected) null else ButtonDefaults.outlinedButtonBorder(),
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
+            contentColor = if (selected) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface)) {
+        Text(label)
     }
 }
 

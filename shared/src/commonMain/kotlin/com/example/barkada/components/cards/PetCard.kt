@@ -1,55 +1,42 @@
 package com.example.barkada.components.cards
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedToggleButtonDefaults.border
-import androidx.compose.material3.Shapes
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.DropShadowScope
-import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.shadow.Shadow
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.barkada.design.colors.BarkTheme
-import com.example.barkada.design.fonts.manropeFontFamily
-import com.example.barkada.design.fonts.dmScansFontFamily
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
+import androidx.compose.foundation.text.input.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.layout.*
+import org.jetbrains.compose.resources.*
+import barkada.shared.generated.resources.*
+import com.example.barkada.components.buttons.*
+import com.example.barkada.components.cards.*
+import com.example.barkada.components.header.*
+import com.example.barkada.components.icons.*
+import com.example.barkada.components.navigation.*
+import com.example.barkada.design.fonts.*
+import com.example.barkada.screens.*
 
 @Composable
-fun PetCard(name: String, breed: String, type: String, modifier: Modifier = Modifier) {
-    BarkCard(modifier = modifier.clickable(onClick = {}).barkShadow()) {
-        Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+fun PetCard(name: String, breed: String, type: String, modifier: Modifier = Modifier,
+            photo: DrawableResource = Res.drawable.milo) {
+    BarkCard(modifier) {
+        Row(Modifier.clickable {}.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(64.dp).background(Color.LightGray))  // photo placeholder
-            Column(Modifier.weight(1f)){
-                Text(name, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, fontFamily = manropeFontFamily())
-                Text(breed, fontSize = 14.sp, fontWeight = FontWeight(400),     fontFamily = dmScansFontFamily())
-                Text(type, fontSize = 14.sp, fontWeight =  FontWeight(400),     fontFamily = dmScansFontFamily())
+            Image(painterResource(photo), name, Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.Crop)
+            Column(Modifier.weight(1f)) {
+                Text(name, style = MaterialTheme.typography.titleMedium)
+                Text(breed, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(type, color = MaterialTheme.colorScheme.tertiary)
             }
-            Text(">", fontSize = 24.sp, color = MaterialTheme.colorScheme.onSurfaceVariant  )
+            Icon(painterResource(Res.drawable.ic_chevron_right), null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.tertiary)
         }
     }
 }
