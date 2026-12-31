@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.sp
 fun FilterCard(showAge: Boolean = false){
     val search = rememberTextFieldState()
     val location = rememberTextFieldState()
-    Card(Modifier.fillMaxWidth()) {
+    BarkCard(Modifier.fillMaxWidth()) {
         BoxWithConstraints {
             val column = if (maxWidth < 600.dp) 1 else 2
             FlowRow( modifier = Modifier.padding(16.dp), maxItemsInEachRow = column, verticalArrangement = Arrangement.spacedBy(12.dp)){

@@ -1,9 +1,11 @@
 package com.example.barkada.design.colors
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.example.barkada.design.fonts.barkTypography
 
 private val Primary = Color(0xFF91AA4F)
 private val DarkGreen = Color(0xFF3D5420)
@@ -37,5 +39,5 @@ private val BarkColors = lightColorScheme(
 )
 @Composable
 fun BarkTheme(content: @Composable ()-> Unit){
-    MaterialTheme(colorScheme = BarkColors, content = content)
+    MaterialTheme(colorScheme = BarkColors, typography = barkTypography(), content = content)
 }

@@ -1,6 +1,7 @@
 package com.example.barkada.components.cards
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,7 +22,7 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun LostPetCard(status: String, name: String, details: String, place: String, statusColor: Color = Color.Red) {
-    Card(Modifier.fillMaxSize()) {
+    BarkCard(Modifier.fillMaxSize().clickable(onClick = {})) {
         Box(Modifier.fillMaxWidth().height(160.dp).background(Color.LightGray))
         Column(Modifier.padding(16.dp)) {
             Text(status, color = Color.Red, fontSize = 12.sp)

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.barkada.components.buttons.CustomizeIconButton
 import com.example.barkada.components.buttons.CustomizeTextButton
+import com.example.barkada.components.cards.barkShadow
 import com.example.barkada.components.icons.AppIcon
 import com.example.barkada.screens.HomeScreen
 import com.example.barkada.screens.ProfileScreen
@@ -35,14 +36,16 @@ import org.jetbrains.compose.resources.painterResource
 @Composable
 fun MobileTopBar(onNavigate: (String) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
+        Modifier.fillMaxWidth().barkShadow()
+            .background(MaterialTheme.colorScheme.surface)
             .statusBarsPadding()
             .border(1.dp, MaterialTheme.colorScheme.outline)
-            .padding(horizontal = 16.dp, vertical = 19.dp),
+            .padding(horizontal = 14.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         TextButton(onClick = { onNavigate("Home") }){
             Icon(painter = painterResource(AppIcon.notification), "Barkada Logo")
+            Spacer(Modifier.width(12.dp))
             Text("BARKada", fontSize = 26.sp, color = Color.Black)
         }
         Spacer(Modifier.weight(1f))        // pushes the rest to the right

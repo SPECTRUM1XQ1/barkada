@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun PostCard(initials: String, name: String, date: String, caption: String, likes: Int, comments: Int) {
-    Card(Modifier.fillMaxWidth()) {
+    BarkCard(Modifier.fillMaxWidth()) {
         Column {
             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(initials)

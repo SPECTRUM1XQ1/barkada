@@ -31,10 +31,7 @@ import com.example.barkada.components.buttons.ProfileButton
 
 @Composable
 fun ProfileScreen(onNavigate: (String) -> Unit) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
+    ScreenColumn() {
         PageHeader("ACCOUNT", "My Profile", "Manage your BARKada account and membership.")
 
         Card(Modifier.fillMaxWidth()) {

@@ -15,12 +15,7 @@ import com.example.barkada.components.header.PageHeader
 
 @Composable
 fun CommunityScreen() {
-    Column(
-        Modifier.fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
+    ScreenColumn() {
         PageHeader("FROM THE PACK", "Community Feed",
             "A place to share the little moments that make life with pets better.")
         PostComposer()      // the typing box

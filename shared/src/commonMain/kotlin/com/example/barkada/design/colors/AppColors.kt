@@ -1,5 +1,7 @@
 package com.example.barkada.design.colors
 
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 object AppColors {

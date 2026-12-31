@@ -9,6 +9,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,12 +22,10 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-fun CustomizeButton(text : String, onClick: () -> Unit){
+fun CustomizeButton(text : String, onClick: () -> Unit, modifier: Modifier = Modifier){
     Button(
         onClick = onClick,
-        colors = ButtonDefaults.buttonColors(
-            contentColor = AppColors.Primary
-        )
+        modifier
     ){
         Text(text);
     }
@@ -58,6 +57,7 @@ fun CustomizeOutlineButton(label : String, onClick: () -> Unit){
 fun CustomizeTextButton(icon : DrawableResource, description : String ,label: String, onClick: () -> Unit){
     TextButton(
         onClick = onClick,
+        colors =  ButtonDefaults.textButtonColors(containerColor = MaterialTheme.colorScheme.onPrimary)
     ){
         Icon(
             painter = painterResource(icon),
@@ -65,7 +65,7 @@ fun CustomizeTextButton(icon : DrawableResource, description : String ,label: St
             tint = Color.Black
         )
         Spacer(Modifier.width((12.dp)))
-        Text(label, modifier = Modifier.weight(1f), Color.Black)
+        Text(label, modifier = Modifier.weight(1f))
     }
 }
 @Composable

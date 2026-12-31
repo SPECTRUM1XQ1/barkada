@@ -27,8 +27,8 @@ import com.example.barkada.components.header.PageHeader
 
 @Composable
 fun MyPetsScreen() {
-    Column(Modifier.fillMaxSize().padding(24.dp)) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    ScreenColumn() {
+        Column() {
             PageHeader("YOUR PETS", "My Pets", "All your furry companions in one place.")
             Button(onClick = {}) { Text("+ Add New Pet") }
             BoxWithConstraints{

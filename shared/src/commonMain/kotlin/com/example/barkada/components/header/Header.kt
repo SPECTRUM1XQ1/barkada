@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -44,9 +46,11 @@ fun CustomizeSectionHeader(icon: DrawableResource,title: String, action: String,
 }
 @Composable
 fun IconHeader(icon:  DrawableResource, title: String){
-    IconBox(icon)
-    Spacer(Modifier.width(12.dp))
-    Text(title, fontSize = 20.sp ,fontWeight = FontWeight.Bold)
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        IconBox(icon)
+        Spacer(Modifier.width(12.dp))
+        Text(title, fontSize = 20.sp ,fontWeight = FontWeight.Bold)
+    }
 }
 
 
@@ -59,14 +63,14 @@ fun Header(title: String){
 fun PageHeader(
     label: String, title: String, subtitle: String, buttonText:
     String? = null,secondButton: String? = null,onClick: () -> Unit = {}, secondOnClick: ()-> Unit = {}) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(label, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Text(title, fontSize = 28.sp ,fontWeight = FontWeight.Bold)
+            Text(title, style = MaterialTheme.typography.headlineMedium, letterSpacing = (-1.35).sp)
             Text(subtitle)
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically){
         if (buttonText != null) {
-            Button(onClick = onClick, contentPadding = PaddingValues(horizontal = 16.dp)) {
+            Button(onClick = onClick, contentPadding = PaddingValues(horizontal = 6.dp)) {
                 Text(buttonText)
             }
         }
@@ -75,6 +79,5 @@ fun PageHeader(
                 Text(secondButton)
             }
         }
-        Spacer(Modifier.height(12.dp))
     }
 }

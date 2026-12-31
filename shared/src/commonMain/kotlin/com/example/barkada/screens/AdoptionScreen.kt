@@ -17,9 +17,7 @@ import com.example.barkada.components.header.PageHeader
 
 @Composable
 fun AdoptionScreen() {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    ScreenColumn(){
         PageHeader("ADOPTION", "Find Your New Best Friend!",
             "Meet dogs and cats looking for a place to call home.",
             buttonText = "+ List a Pet")

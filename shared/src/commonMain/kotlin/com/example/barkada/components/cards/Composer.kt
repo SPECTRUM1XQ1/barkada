@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 fun PostComposer() {
     var text by remember { mutableStateOf("") }
 
-    Card(Modifier.fillMaxWidth()) {
+    BarkCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("P")

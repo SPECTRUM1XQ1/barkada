@@ -21,7 +21,7 @@ import com.example.barkada.components.header.PageHeader
 
 @Composable
 fun PetCareScreen() {
-    Column(Modifier.fillMaxSize().padding(24.dp)) {
+    ScreenColumn() {
         Row {
             PageHeader("HEALTH & WELLNESS", "Pet Care",
                 "Store vaccination records and schedule checkups. No veterinary advice is provided.",

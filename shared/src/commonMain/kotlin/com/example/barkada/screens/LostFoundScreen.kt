@@ -27,7 +27,7 @@ import com.example.barkada.components.header.PageHeader
 @Composable
 fun LostFoundScreen() {
     var tab by remember { mutableStateOf("Missing") }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    ScreenColumn() {
         PageHeader("COMMUNITY ASSISTANCE", "Lost & Found Pets",
             "Help pets find their way back to their families.",
             buttonText = "Report Missing Pet", secondButton = "Report Found Pet", onClick = {println("Report Missing Pet Clicked")},

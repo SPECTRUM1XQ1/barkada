@@ -19,39 +19,40 @@ import com.example.barkada.components.navigation.MobileTopBar
 import com.example.barkada.components.navigation.SideBAr
 import com.example.barkada.components.navigation.TopBar
 import com.example.barkada.screens.*
+import com.example.barkada.design.colors.BarkTheme
 import org.jetbrains.compose.resources.painterResource
-
 @Composable
 @Preview
 fun App() {
     var screen by remember { mutableStateOf("Home") }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        if (maxWidth < 600.dp) {
-            Scaffold(
-                topBar = { MobileTopBar { screen = it } },
-                bottomBar = { BottomBar(screen) { screen = it } }
-            ) { padding ->
-                Column(Modifier.padding(padding)) {
-                    ScreenContent(screen) { screen = it }
+    BarkTheme {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            if (maxWidth < 600.dp) {
+                Scaffold(
+                    topBar = { MobileTopBar { screen = it } },
+                    bottomBar = { BottomBar(screen) { screen = it } }
+                ) { padding ->
+                    Column(Modifier.padding(padding)) {
+                        ScreenContent(screen) { screen = it }
+                    }
                 }
-            }
-        } else {
-            Row {
-                SideBAr(onNavigate = { screen = it })
-                Column {
-                    TopBar()
-                    when (screen) {
-                        "Home" -> HomeScreen()
-                        "My Pets" -> MyPetsScreen()
-                        "Pet Care" -> PetCareScreen()
-                        "Community" -> CommunityScreen()
-                        "Lost & Lost" -> LostFoundScreen()
-                        "Adoption" -> AdoptionScreen()
-                        "Profile" -> ProfileScreen( onNavigate = {})
+            } else {
+                Row {
+                    SideBAr(onNavigate = { screen = it })
+                    Column {
+                        TopBar()
+                        when (screen) {
+                            "Home" -> HomeScreen()
+                            "My Pets" -> MyPetsScreen()
+                            "Pet Care" -> PetCareScreen()
+                            "Community" -> CommunityScreen()
+                            "Lost & Lost" -> LostFoundScreen()
+                            "Adoption" -> AdoptionScreen()
+                            "Profile" -> ProfileScreen( onNavigate = {})
+                        }
                     }
                 }
             }
         }
     }
-
 }

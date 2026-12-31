@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun QuickAccessCard(title: String, subTitle: String, modifier: Modifier = Modifier, onCLick: ()-> Unit){
-    Card(modifier = modifier) {
+    BarkCard(modifier = modifier) {
         Column(Modifier.fillMaxWidth().clickable(onClick = onCLick).padding(12.dp)) {
             Box(Modifier.size(40.dp).background((Color.LightGray)))
             Spacer(Modifier.height((12.dp)))
