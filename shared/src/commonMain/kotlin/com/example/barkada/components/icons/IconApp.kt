@@ -33,7 +33,7 @@ object AppIcon {
     val user = Res.drawable.ic_user
     val plus = Res.drawable.ic_plus
     val arrow = Res.drawable.ic_arrow_right
-
+    val close = Res.drawable.ic_x
     @Composable
     fun AppLogo() {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
