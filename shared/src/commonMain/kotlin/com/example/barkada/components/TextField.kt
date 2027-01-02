@@ -32,6 +32,8 @@ import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.barkada.components.dialog.BarkDateField
+import com.example.barkada.components.dialog.BarkPhotoField
 import javax.swing.text.GapContent
 
 @Composable
@@ -104,10 +106,36 @@ fun BarkDropdown(
 }
 
 @Composable
-fun AllSpecies(selected: String, onSelect: (String) -> Unit){
-    BarkDropdown("All Species", listOf("All Species", "Dog", "Cat"), selected, onSelect)
+fun AllSpeciesDropDown(){
+    var selected by remember { mutableStateOf("All Species") }
+    BarkDropdown("Species", listOf("All Species", "Dog", "Cat"), selected, onSelect = {selected = it})
 }
 @Composable
-fun Gender(selected: String, onSelect: (String) -> Unit){
-    BarkDropdown("Gender", listOf("Dog", "Cat"), selected, onSelect)
+fun GenderDropDown(){
+    var selected by remember { mutableStateOf("Male") }
+    BarkDropdown("Gender", listOf("Male", "Female"), selected, onSelect ={selected = it})
+}
+
+@Composable
+fun AdditionalInformationDescription(label: String){
+    val state = rememberTextFieldState()
+    CustomizeOutlineTextField(state = state, label =  label, height = 98.dp)
+}
+
+@Composable
+fun Photo(){
+    var photo by remember { mutableStateOf<ByteArray?>(null) }
+    BarkPhotoField(photo, onPicked = {photo = it})
+}
+
+@Composable
+fun Date(label: String){
+    var date by remember { mutableStateOf("") }
+    BarkDateField(label, date ,onDateSelected = { date = it })
+}
+
+@Composable
+fun DialogTextField(label: String){
+    val state = TextFieldState()
+    CustomizeOutlineTextField(label = label, state = state)
 }

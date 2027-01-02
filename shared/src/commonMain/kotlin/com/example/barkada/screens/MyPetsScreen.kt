@@ -20,20 +20,24 @@ import org.jetbrains.compose.resources.*
 import barkada.shared.generated.resources.*
 import com.example.barkada.components.buttons.*
 import com.example.barkada.components.cards.*
+import com.example.barkada.components.dialog.AddPetDialog
 import com.example.barkada.components.header.*
 import com.example.barkada.components.icons.*
 import com.example.barkada.components.navigation.*
 import com.example.barkada.design.fonts.*
 import com.example.barkada.screens.*
+import kotlinx.coroutines.sync.Mutex
 
 @Composable
 fun MyPetsScreen() {
+    var showDialog by remember { mutableStateOf(false) }
     ScreenColumn {
         PageHeader("YOUR PETS", "My Pets", "All your furry companions in one place.")
-        CustomizeButton("Add New Pet", onClick = {}, icon = AppIcon.plus)
+        CustomizeButton("Add New Pet", onClick = {showDialog = true}, icon = AppIcon.plus)
         Spacer(Modifier.height(8.dp))
         PetCard("Milo", "Golden Retriever", "Dog · 3 years")
         PetCard("Luna", "Domestic Shorthair", "Cat · 2 years", photo = Res.drawable.luna)
+        AddPetDialog(showDialog, onClosed = {showDialog = false})
     }
 }
 

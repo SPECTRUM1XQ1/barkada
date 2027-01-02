@@ -19,12 +19,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.barkada.components.AllSpeciesDropDown
 
 
 @Composable
 fun FilterCard(showAge: Boolean = false){
     val search = rememberTextFieldState()
     val location = rememberTextFieldState()
+    var species by remember { mutableStateOf("All Species") }
     BarkCard(Modifier.fillMaxWidth()) {
         BoxWithConstraints {
             val column = if (maxWidth < 600.dp) 1 else 2
@@ -34,11 +36,7 @@ fun FilterCard(showAge: Boolean = false){
                     SmallTextField(search, "Name, breed or area", Modifier.fillMaxWidth())
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("Species", fontWeight = FontWeight.Bold)
-                    OutlinedButton(onClick = {}, shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)) {
-                        Text("All species ▾")
-                    }
+                    AllSpeciesDropDown()
                 }
                 Column(Modifier.weight(1f)) {
                     Text("Location", fontWeight = FontWeight.Bold)

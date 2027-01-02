@@ -30,6 +30,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -43,10 +44,14 @@ import barkada.shared.generated.resources.Res
 import barkada.shared.generated.resources.luna
 import barkada.shared.generated.resources.milo
 import com.example.barkada.BarkImage
-import com.example.barkada.components.AllSpecies
+import com.example.barkada.components.AdditionalInformationDescription
+import com.example.barkada.components.AllSpeciesDropDown
 import com.example.barkada.components.BarkDropdown
 import com.example.barkada.components.CustomizeOutlineTextField
-import com.example.barkada.components.Gender
+import com.example.barkada.components.Date
+import com.example.barkada.components.DialogTextField
+import com.example.barkada.components.GenderDropDown
+import com.example.barkada.components.Photo
 import com.example.barkada.components.buttons.CustomizeButton
 import com.example.barkada.components.buttons.CustomizeOutlineButton
 import com.example.barkada.components.cards.BarkCard
@@ -97,56 +102,51 @@ fun BarkDialog(
 
 @Composable
 fun AdoptionListingDialog(showDialog: Boolean, onClosed: () -> Unit){
-    var species by remember { mutableStateOf("All Species") }
-    val petName = rememberTextFieldState()
-    val breed = rememberTextFieldState()
-    val age = rememberTextFieldState()
-    var gender by remember { mutableStateOf("Male") }
-    val location = rememberTextFieldState()
-    val description = rememberTextFieldState()
-    val additionalInfo = rememberTextFieldState()
-    val postedBy = rememberTextFieldState()
-    var photo by remember { mutableStateOf<ByteArray?>(null) }
-    val pickPhoto = rememberPhotoPicker { photo = it }
-
-    BarkDialog(showDialog, "Create Adoption Listing", onSave = { println("Saved!"); onClosed() }, onDismiss = onClosed){
+    BarkDialog(showDialog, "Create Adoption Listing", buttonName = "Submit" ,onSave = { println("Saved!"); onClosed() }, onDismiss = onClosed){
         Column {
-            BarkPhotoField(photo, onPicked = {pickPhoto()})
-            CustomizeOutlineTextField(state = petName, label = "Pet Name" )  //Pet Name
-            AllSpecies(species, onSelect = {species = it})
-            CustomizeOutlineTextField(state = age, label = "Age" )  //Age
-            Gender(gender, onSelect = {gender = it})  //Gender Drop Down
-            CustomizeOutlineTextField(state = location, label = "Location") //Location
-            CustomizeOutlineTextField(state = description, label = "Description", height = 98.dp)  // Description
-            CustomizeOutlineTextField(state = additionalInfo, label = "Adoption Information", height = 98.dp)  // Description
-            CustomizeOutlineTextField(state = postedBy, label = "Posted By") //Posted By
+            Photo()
+            DialogTextField("Pet Name")
+            AllSpeciesDropDown()
+            DialogTextField("Age(Years)")
+            GenderDropDown()  //Gender Drop Down
+            DialogTextField("Location")
+            AdditionalInformationDescription("Description")
+            AdditionalInformationDescription("Adoption Information")
+            DialogTextField("Posted By")
         }
     }
 }
 
 @Composable
 fun ReportPet(isFound: Boolean, showDialog: Boolean, onClosed: () -> Unit){
-    var species by remember { mutableStateOf("All Species") }
-    val petName = rememberTextFieldState()
-    var date by remember { mutableStateOf("") }
-    var gender by remember { mutableStateOf("Male") }
-    val coloMarking = rememberTextFieldState()
-    val description = rememberTextFieldState()
-    val latSeen = rememberTextFieldState()
-    var photo by remember { mutableStateOf<ByteArray?>(null) }
-    val pickPhoto = rememberPhotoPicker { photo = it }
     val isFound = if(isFound) "Found" else "Missing"
     BarkDialog(showDialog, "Report $isFound Pet","Submit Report", onSave = { println("Submit Report!"); onClosed()}, onDismiss = onClosed){
         Column {
-            BarkPhotoField(photo, onPicked = {pickPhoto()})
-            CustomizeOutlineTextField(state = petName, label = "Pet Name" )
-            AllSpecies(species, onSelect = {species = it})
-            Gender(gender, onSelect = { gender = it })
-            CustomizeOutlineTextField(state = coloMarking, label = "Color and Markings")
-            CustomizeOutlineTextField(state = description, label = "Description", height = 98.dp)
-            CustomizeOutlineTextField(state = latSeen, label = "Last Seen or Found")
-            BarkDateField("Date", date, onDateSelected = {date = it})
+            Photo()
+            DialogTextField("Pet Name")
+            AllSpeciesDropDown()
+            DialogTextField("Age(Years)")
+            GenderDropDown()  //Gender Drop Down
+            DialogTextField("Color and Marking")
+            AdditionalInformationDescription("Description")
+            DialogTextField("Last Seen or Found")
+            Date("Date of $isFound")
         }
+    }
+}
+
+
+@Composable
+fun AddPetDialog(showDialog: Boolean, onClosed: () -> Unit){
+    BarkDialog(showDialog, "Add New Pet", "Saved", onSave =  onClosed , onDismiss =  onClosed ){
+        Photo()
+        DialogTextField("Pet Name")
+        AllSpeciesDropDown()
+        DialogTextField("Bread")
+        DialogTextField("Age(Years)")
+        GenderDropDown()
+        Date("Date of Birth")
+        AdditionalInformationDescription("Description")
     }
 }
 
@@ -231,4 +231,6 @@ fun ReportDetailsDialog(value: String, showDialog: Boolean, onClick: () -> Unit)
             PetDetails("Contact Information", "sunny@gmail.com", Modifier.weight(1f))
         }
     }
+
+
 }
