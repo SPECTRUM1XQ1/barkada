@@ -18,6 +18,7 @@ import org.jetbrains.compose.resources.*
 import barkada.shared.generated.resources.*
 import com.example.barkada.components.buttons.*
 import com.example.barkada.components.cards.*
+import com.example.barkada.components.dialog.CreatePostDialog
 import com.example.barkada.components.header.*
 import com.example.barkada.components.icons.*
 import com.example.barkada.components.navigation.*
@@ -27,6 +28,7 @@ import com.example.barkada.screens.*
 @Composable
 fun PostComposer() {
     var text by remember { mutableStateOf("") }
+    var showDialog by remember { mutableStateOf(false) }
     val color = MaterialTheme.colorScheme
     BarkCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
@@ -48,7 +50,8 @@ fun PostComposer() {
                     Text("Photo")
                 }
                 Spacer(Modifier.weight(1f))
-                CustomizeButton("Create Post", onClick = {}, icon = AppIcon.plus)
+                CustomizeButton("Create Post", onClick = {showDialog = true}, icon = AppIcon.plus)
+                CreatePostDialog(showDialog = showDialog, onClosed = {showDialog = false})
             }
         }
     }

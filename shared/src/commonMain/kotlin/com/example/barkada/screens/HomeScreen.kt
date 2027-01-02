@@ -19,11 +19,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -65,8 +76,10 @@ fun HomeScreen() {
 }
 @Composable
 fun LeftSection(modifier: Modifier) {
+    var showDialog by remember { mutableStateOf(false) }
+    var petName by remember { mutableStateOf("Pet Name") }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        CustomizeSectionHeader(AppIcon.paw, "My Pets", "+  Add Pet", onClick = { println("Add Pet Clicked") })
+        CustomizeSectionHeader(AppIcon.paw, "My Pets", "+  Add Pet", onClick = {})
         FlowRow(                          // only the two cards go inside
             maxItemsInEachRow = 1,  // 1 = stacked, like your phone design
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -115,4 +128,3 @@ fun RightSection(modifier: Modifier) {
         }
     }
 }
-

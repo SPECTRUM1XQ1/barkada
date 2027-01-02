@@ -18,6 +18,7 @@ import org.jetbrains.compose.resources.*
 import barkada.shared.generated.resources.*
 import com.example.barkada.components.buttons.*
 import com.example.barkada.components.cards.*
+import com.example.barkada.components.dialog.ReportDetailsDialog
 import com.example.barkada.components.header.*
 import com.example.barkada.components.icons.*
 import com.example.barkada.components.navigation.*
@@ -28,6 +29,8 @@ import com.example.barkada.screens.*
 fun LostPetCard(status: String, name: String, details: String, place: String,
                 statusColor: Color = Color(0xFF9B3228), photo: DrawableResource = Res.drawable.milo) {
     val gray = MaterialTheme.colorScheme.onSurfaceVariant
+    var showDialog by remember { mutableStateOf(false) }
+    var showDialogFound by remember { mutableStateOf(false) }
     BarkCard(Modifier.fillMaxWidth()) {
         Image(painterResource(photo), name, Modifier.fillMaxWidth().height(200.dp), contentScale = ContentScale.Crop)
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -39,7 +42,9 @@ fun LostPetCard(status: String, name: String, details: String, place: String,
                 Spacer(Modifier.width(8.dp))
                 Text(place, color = gray)
             }
-            CustomizeOutlineButton("View Details  →", {}, Modifier.fillMaxWidth())
+            CustomizeOutlineButton("View Details  →", {if(status == "Found") showDialogFound = true else showDialog = true}, Modifier.fillMaxWidth())
+            ReportDetailsDialog(status, showDialog, onClick = { showDialog = false })
+            ReportDetailsDialog(status, showDialogFound, onClick = { showDialogFound = false })
         }
     }
 }
